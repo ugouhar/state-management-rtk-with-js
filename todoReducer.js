@@ -1,19 +1,7 @@
-// Manual version — convert this
-
 const ADD_TODO = "todos/add";
 const TOGGLE_TODO = "todos/toggle";
 
-const addTodo = (text) => ({
-  type: ADD_TODO,
-  payload: { id: Date.now(), text, completed: false },
-});
-
-const toggleTodo = (id) => ({
-  type: TOGGLE_TODO,
-  payload: id,
-});
-
-function todosReducer(state = [], action) {
+export const todosReducer = (state = [], action) => {
   switch (action.type) {
     case ADD_TODO:
       return [...state, action.payload];
@@ -26,4 +14,4 @@ function todosReducer(state = [], action) {
     default:
       return state;
   }
-}
+};
